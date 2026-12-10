@@ -112,9 +112,10 @@ try {
     if (-not (Test-Path -Path $BackupRoot)) {
         New-Item -ItemType Directory -Path $BackupRoot -Force | Out-Null
     }
-    if ($PSCmdlet.ShouldProcess($BackupRoot, "Export GPO Backup and HTML Report")) {
-        Backup-GPO -Name $gpoName -Path $BackupRoot | Out-Null
-        Get-GPOReport -Name $gpoName -ReportType Html -Path (Join-Path $BackupRoot "$gpoName-Report.html")
+    $resolvedBackupRoot = (Resolve-Path -Path $BackupRoot).Path
+    if ($PSCmdlet.ShouldProcess($resolvedBackupRoot, "Export GPO Backup and HTML Report")) {
+        Backup-GPO -Name $gpoName -Path $resolvedBackupRoot | Out-Null
+        Get-GPOReport -Name $gpoName -ReportType Html -Path (Join-Path $resolvedBackupRoot "$gpoName-Report.html")
     }
 
     Write-Host "[+] GPO Hardening Baseline applied and exported to $BackupRoot." -ForegroundColor Green

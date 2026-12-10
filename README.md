@@ -88,3 +88,16 @@ pytest -v
 ```
 
 For VirtualBox VM deployment and in-guest execution steps, see [docs/VIRTUALBOX_HYPERV_LAB_GUIDE.md](docs/VIRTUALBOX_HYPERV_LAB_GUIDE.md).
+
+---
+
+## Live VirtualBox Lab Verification Screenshots
+
+### 1. Active Directory Users, RBAC Groups & GPOs (`EP-DC01-WindowsServer`)
+![AD Users, RBAC Groups and GPOs](docs/screenshots/ad_ou_rbac_users.png)
+
+### 2. NCA ECC-1:2018 GPO Hardening Baseline Execution
+![GPO Hardening Execution](docs/screenshots/ad_gpo_execution.png)
+
+### 3. Ubuntu Linux Centralized Syslog Forwarding (`EP-UBUNTU-CLIENT`)
+![Ubuntu rsyslog Status](docs/screenshots/ubuntu_rsyslog_client.png)
