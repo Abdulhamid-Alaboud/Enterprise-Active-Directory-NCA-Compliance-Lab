@@ -1,0 +1,13 @@
+employee_id,sam_account_name,user_principal_name,full_name,branch,department,job_title,distinguished_name,enabled,must_change_password,rbac_groups,employment_status,last_action
+EMP-1001,f.alqahtani,f.alqahtani@corp.local,Faisal Al-Qahtani,Dammam,ERP,Senior ERP Administrator,"CN=Faisal Al-Qahtani,OU=Users,OU=Dammam,OU=EP-Corp,DC=corp,DC=local",True,False,GRP-ERP-Admins,Active,VERIFY_ACTIVE
+EMP-1002,n.aldosari,n.aldosari@corp.local,Noura Al-Dosari,Al-Khobar,Finance,Financial Controller,"CN=Noura Al-Dosari,OU=Users,OU=Al-Khobar,OU=EP-Corp,DC=corp,DC=local",True,False,GRP-Finance-ReadOnly,Active,VERIFY_ACTIVE
+EMP-1003,t.alzahrani,t.alzahrani@corp.local,Tariq Al-Zahrani,Jubail,OT Engineering,OT Systems Engineer,"CN=Tariq Al-Zahrani,OU=Users,OU=Jubail,OU=EP-Corp,DC=corp,DC=local",True,False,GRP-OT-Engineers,Active,VERIFY_ACTIVE
+EMP-1004,k.alharbi,k.alharbi@corp.local,Khalid Al-Harbi,Dhahran,IT Support,IT Helpdesk Specialist,"CN=Khalid Al-Harbi,OU=Users,OU=Dhahran,OU=EP-Corp,DC=corp,DC=local",True,False,GRP-IT-Support,Active,VERIFY_ACTIVE
+EMP-1005,r.alghamdi,r.alghamdi@corp.local,Reem Al-Ghamdi,Dammam,ERP,ERP Functional Analyst,"CN=Reem Al-Ghamdi,OU=Users,OU=Dammam,OU=EP-Corp,DC=corp,DC=local",True,True,GRP-ERP-Admins,NewHire,ONBOARD_USER
+EMP-1006,o.alsubaie,o.alsubaie@corp.local,Omar Al-Subaie,Al-Khobar,IT Support,Junior Systems Administrator,"CN=Omar Al-Subaie,OU=Users,OU=Al-Khobar,OU=EP-Corp,DC=corp,DC=local",True,True,GRP-IT-Support,NewHire,ONBOARD_USER
+EMP-1007,m.alotaibi,m.alotaibi@corp.local,Maha Al-Otaibi,Jubail,OT Engineering,SCADA Network Specialist,"CN=Maha Al-Otaibi,OU=Users,OU=Jubail,OU=EP-Corp,DC=corp,DC=local",True,True,GRP-OT-Engineers,NewHire,ONBOARD_USER
+EMP-1008,s.alshahrani,s.alshahrani@corp.local,Saeed Al-Shahrani,Dhahran,Finance,Accounts Payable Auditor,"CN=Saeed Al-Shahrani,OU=Users,OU=Dhahran,OU=EP-Corp,DC=corp,DC=local",True,True,GRP-Finance-ReadOnly,NewHire,ONBOARD_USER
+EMP-1009,w.almutairi,w.almutairi@corp.local,Waleed Al-Mutairi,Dammam,ERP,ERP Support Contractor,"CN=Waleed Al-Mutairi,OU=Disabled_Users,OU=EP-Corp,DC=corp,DC=local",False,False,,Terminated,OFFBOARD_USER
+EMP-1010,h.alyami,h.alyami@corp.local,Huda Al-Yami,Al-Khobar,Finance,Payroll Specialist,"CN=Huda Al-Yami,OU=Disabled_Users,OU=EP-Corp,DC=corp,DC=local",False,False,,Terminated,OFFBOARD_USER
+EMP-1011,b.alanazi,b.alanazi@corp.local,Bandar Al-Anazi,Jubail,IT Support,Field Support Technician,"CN=Bandar Al-Anazi,OU=Disabled_Users,OU=EP-Corp,DC=corp,DC=local",False,False,,Terminated,OFFBOARD_USER
+EMP-1012,a.alshehri,a.alshehri@corp.local,Abdulaziz Al-Shehri,Dhahran,OT Engineering,Plant Instrumentation Engineer,"CN=Abdulaziz Al-Shehri,OU=Users,OU=Dhahran,OU=EP-Corp,DC=corp,DC=local",True,False,GRP-OT-Engineers,Active,VERIFY_ACTIVE

@@ -1,0 +1,26 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# VirtualBox / Hyper-V large VM disks (never commit ISOs or VDI/VHDX)
+*.iso
+*.vdi
+*.vmdk
+*.vhdx
+*.ova
+*.ovf
+
+# Temporary / local env
+.env
+*.tmp

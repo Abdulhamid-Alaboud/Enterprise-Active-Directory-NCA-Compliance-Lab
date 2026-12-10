@@ -1,0 +1,237 @@
+{
+  "generated_at_utc": "2026-12-10T21:32:37.072026+00:00",
+  "domain": "corp.local",
+  "gpo_hardening_baseline": {
+    "min_password_length": 12,
+    "password_complexity_enabled": true,
+    "account_lockout_threshold": 5,
+    "lockout_duration_minutes": 30,
+    "usb_removable_storage_blocked": true,
+    "smbv1_disabled": true,
+    "firewall_enforced": true
+  },
+  "summary": {
+    "total_accounts": 12,
+    "active_accounts": 9,
+    "disabled_accounts": 3,
+    "new_hires_onboarded": 4,
+    "terminated_offboarded": 3
+  },
+  "compliance_validation": {
+    "all_terminated_accounts_disabled": true,
+    "all_terminated_groups_revoked": true,
+    "all_terminated_in_disabled_ou": true,
+    "all_newhires_require_password_reset": true,
+    "no_domain_admin_assigned_to_standard_users": true,
+    "gpo_min_password_12_chars": true,
+    "gpo_smbv1_disabled": true,
+    "gpo_usb_blocked": true
+  },
+  "audit_events": [
+    {
+      "timestamp_utc": "2026-12-10T21:32:37.071474+00:00",
+      "employee_id": "EMP-1001",
+      "username": "f.alqahtani",
+      "action": "VERIFY_ACTIVE",
+      "branch": "Dammam",
+      "target_ou": "OU=Users,OU=Dammam,OU=EP-Corp,DC=corp,DC=local",
+      "rbac_groups_after": [
+        "GRP-ERP-Admins"
+      ],
+      "account_enabled_after": true,
+      "compliance_controls": [
+        "NCA ECC 2-2-1",
+        "ISO 27001 A.5.15"
+      ],
+      "details": "Verified active RBAC alignment (GRP-ERP-Admins)"
+    },
+    {
+      "timestamp_utc": "2026-12-10T21:32:37.071496+00:00",
+      "employee_id": "EMP-1002",
+      "username": "n.aldosari",
+      "action": "VERIFY_ACTIVE",
+      "branch": "Al-Khobar",
+      "target_ou": "OU=Users,OU=Al-Khobar,OU=EP-Corp,DC=corp,DC=local",
+      "rbac_groups_after": [
+        "GRP-Finance-ReadOnly"
+      ],
+      "account_enabled_after": true,
+      "compliance_controls": [
+        "NCA ECC 2-2-1",
+        "ISO 27001 A.5.15"
+      ],
+      "details": "Verified active RBAC alignment (GRP-Finance-ReadOnly)"
+    },
+    {
+      "timestamp_utc": "2026-12-10T21:32:37.071510+00:00",
+      "employee_id": "EMP-1003",
+      "username": "t.alzahrani",
+      "action": "VERIFY_ACTIVE",
+      "branch": "Jubail",
+      "target_ou": "OU=Users,OU=Jubail,OU=EP-Corp,DC=corp,DC=local",
+      "rbac_groups_after": [
+        "GRP-OT-Engineers"
+      ],
+      "account_enabled_after": true,
+      "compliance_controls": [
+        "NCA ECC 2-2-1",
+        "ISO 27001 A.5.15"
+      ],
+      "details": "Verified active RBAC alignment (GRP-OT-Engineers)"
+    },
+    {
+      "timestamp_utc": "2026-12-10T21:32:37.071534+00:00",
+      "employee_id": "EMP-1004",
+      "username": "k.alharbi",
+      "action": "VERIFY_ACTIVE",
+      "branch": "Dhahran",
+      "target_ou": "OU=Users,OU=Dhahran,OU=EP-Corp,DC=corp,DC=local",
+      "rbac_groups_after": [
+        "GRP-IT-Support"
+      ],
+      "account_enabled_after": true,
+      "compliance_controls": [
+        "NCA ECC 2-2-1",
+        "ISO 27001 A.5.15"
+      ],
+      "details": "Verified active RBAC alignment (GRP-IT-Support)"
+    },
+    {
+      "timestamp_utc": "2026-12-10T21:32:37.071541+00:00",
+      "employee_id": "EMP-1005",
+      "username": "r.alghamdi",
+      "action": "ONBOARD_USER",
+      "branch": "Dammam",
+      "target_ou": "OU=Users,OU=Dammam,OU=EP-Corp,DC=corp,DC=local",
+      "rbac_groups_after": [
+        "GRP-ERP-Admins"
+      ],
+      "account_enabled_after": true,
+      "compliance_controls": [
+        "NCA ECC 2-2-2",
+        "ISO 27001 A.5.16",
+        "PDPL Art.19"
+      ],
+      "details": "Provisioned in Dammam OU with GRP-ERP-Admins and 12-char password policy"
+    },
+    {
+      "timestamp_utc": "2026-12-10T21:32:37.071548+00:00",
+      "employee_id": "EMP-1006",
+      "username": "o.alsubaie",
+      "action": "ONBOARD_USER",
+      "branch": "Al-Khobar",
+      "target_ou": "OU=Users,OU=Al-Khobar,OU=EP-Corp,DC=corp,DC=local",
+      "rbac_groups_after": [
+        "GRP-IT-Support"
+      ],
+      "account_enabled_after": true,
+      "compliance_controls": [
+        "NCA ECC 2-2-2",
+        "ISO 27001 A.5.16",
+        "PDPL Art.19"
+      ],
+      "details": "Provisioned in Al-Khobar OU with GRP-IT-Support and 12-char password policy"
+    },
+    {
+      "timestamp_utc": "2026-12-10T21:32:37.071553+00:00",
+      "employee_id": "EMP-1007",
+      "username": "m.alotaibi",
+      "action": "ONBOARD_USER",
+      "branch": "Jubail",
+      "target_ou": "OU=Users,OU=Jubail,OU=EP-Corp,DC=corp,DC=local",
+      "rbac_groups_after": [
+        "GRP-OT-Engineers"
+      ],
+      "account_enabled_after": true,
+      "compliance_controls": [
+        "NCA ECC 2-2-2",
+        "ISO 27001 A.5.16",
+        "PDPL Art.19"
+      ],
+      "details": "Provisioned in Jubail OU with GRP-OT-Engineers and 12-char password policy"
+    },
+    {
+      "timestamp_utc": "2026-12-10T21:32:37.071558+00:00",
+      "employee_id": "EMP-1008",
+      "username": "s.alshahrani",
+      "action": "ONBOARD_USER",
+      "branch": "Dhahran",
+      "target_ou": "OU=Users,OU=Dhahran,OU=EP-Corp,DC=corp,DC=local",
+      "rbac_groups_after": [
+        "GRP-Finance-ReadOnly"
+      ],
+      "account_enabled_after": true,
+      "compliance_controls": [
+        "NCA ECC 2-2-2",
+        "ISO 27001 A.5.16",
+        "PDPL Art.19"
+      ],
+      "details": "Provisioned in Dhahran OU with GRP-Finance-ReadOnly and 12-char password policy"
+    },
+    {
+      "timestamp_utc": "2026-12-10T21:32:37.071564+00:00",
+      "employee_id": "EMP-1009",
+      "username": "w.almutairi",
+      "action": "OFFBOARD_USER",
+      "branch": "Dammam",
+      "target_ou": "OU=Disabled_Users,OU=EP-Corp,DC=corp,DC=local",
+      "rbac_groups_after": [],
+      "account_enabled_after": false,
+      "compliance_controls": [
+        "NCA ECC 2-2-3",
+        "ISO 27001 A.5.18",
+        "PDPL Art.19"
+      ],
+      "details": "Disabled account, revoked GRP-ERP-Admins, moved to Disabled_Users (TermDate: 2026-12-09)"
+    },
+    {
+      "timestamp_utc": "2026-12-10T21:32:37.071569+00:00",
+      "employee_id": "EMP-1010",
+      "username": "h.alyami",
+      "action": "OFFBOARD_USER",
+      "branch": "Al-Khobar",
+      "target_ou": "OU=Disabled_Users,OU=EP-Corp,DC=corp,DC=local",
+      "rbac_groups_after": [],
+      "account_enabled_after": false,
+      "compliance_controls": [
+        "NCA ECC 2-2-3",
+        "ISO 27001 A.5.18",
+        "PDPL Art.19"
+      ],
+      "details": "Disabled account, revoked GRP-Finance-ReadOnly, moved to Disabled_Users (TermDate: 2026-12-10)"
+    },
+    {
+      "timestamp_utc": "2026-12-10T21:32:37.071578+00:00",
+      "employee_id": "EMP-1011",
+      "username": "b.alanazi",
+      "action": "OFFBOARD_USER",
+      "branch": "Jubail",
+      "target_ou": "OU=Disabled_Users,OU=EP-Corp,DC=corp,DC=local",
+      "rbac_groups_after": [],
+      "account_enabled_after": false,
+      "compliance_controls": [
+        "NCA ECC 2-2-3",
+        "ISO 27001 A.5.18",
+        "PDPL Art.19"
+      ],
+      "details": "Disabled account, revoked GRP-IT-Support, moved to Disabled_Users (TermDate: 2026-12-10)"
+    },
+    {
+      "timestamp_utc": "2026-12-10T21:32:37.071583+00:00",
+      "employee_id": "EMP-1012",
+      "username": "a.alshehri",
+      "action": "VERIFY_ACTIVE",
+      "branch": "Dhahran",
+      "target_ou": "OU=Users,OU=Dhahran,OU=EP-Corp,DC=corp,DC=local",
+      "rbac_groups_after": [
+        "GRP-OT-Engineers"
+      ],
+      "account_enabled_after": true,
+      "compliance_controls": [
+        "NCA ECC 2-2-1",
+        "ISO 27001 A.5.15"
+      ],
+      "details": "Verified active RBAC alignment (GRP-OT-Engineers)"
+    }
+  ]
+}

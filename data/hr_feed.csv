@@ -1,0 +1,13 @@
+employee_id,full_name,username,email,branch,department,job_title,rbac_group,employment_status,hire_date,termination_date
+EMP-1001,Faisal Al-Qahtani,f.alqahtani,f.alqahtani@corp.local,Dammam,ERP,Senior ERP Administrator,GRP-ERP-Admins,Active,2024-03-15,
+EMP-1002,Noura Al-Dosari,n.aldosari,n.aldosari@corp.local,Al-Khobar,Finance,Financial Controller,GRP-Finance-ReadOnly,Active,2024-06-01,
+EMP-1003,Tariq Al-Zahrani,t.alzahrani,t.alzahrani@corp.local,Jubail,OT Engineering,OT Systems Engineer,GRP-OT-Engineers,Active,2024-09-10,
+EMP-1004,Khalid Al-Harbi,k.alharbi,k.alharbi@corp.local,Dhahran,IT Support,IT Helpdesk Specialist,GRP-IT-Support,Active,2025-01-20,
+EMP-1005,Reem Al-Ghamdi,r.alghamdi,r.alghamdi@corp.local,Dammam,ERP,ERP Functional Analyst,GRP-ERP-Admins,NewHire,2026-12-10,
+EMP-1006,Omar Al-Subaie,o.alsubaie,o.alsubaie@corp.local,Al-Khobar,IT Support,Junior Systems Administrator,GRP-IT-Support,NewHire,2026-12-10,
+EMP-1007,Maha Al-Otaibi,m.alotaibi,m.alotaibi@corp.local,Jubail,OT Engineering,SCADA Network Specialist,GRP-OT-Engineers,NewHire,2026-12-10,
+EMP-1008,Saeed Al-Shahrani,s.alshahrani,s.alshahrani@corp.local,Dhahran,Finance,Accounts Payable Auditor,GRP-Finance-ReadOnly,NewHire,2026-12-10,
+EMP-1009,Waleed Al-Mutairi,w.almutairi,w.almutairi@corp.local,Dammam,ERP,ERP Support Contractor,GRP-ERP-Admins,Terminated,2025-02-01,2026-12-09
+EMP-1010,Huda Al-Yami,h.alyami,h.alyami@corp.local,Al-Khobar,Finance,Payroll Specialist,GRP-Finance-ReadOnly,Terminated,2024-11-12,2026-12-10
+EMP-1011,Bandar Al-Anazi,b.alanazi,b.alanazi@corp.local,Jubail,IT Support,Field Support Technician,GRP-IT-Support,Terminated,2025-04-05,2026-12-10
+EMP-1012,Abdulaziz Al-Shehri,a.alshehri,a.alshehri@corp.local,Dhahran,OT Engineering,Plant Instrumentation Engineer,GRP-OT-Engineers,Active,2025-08-18,
