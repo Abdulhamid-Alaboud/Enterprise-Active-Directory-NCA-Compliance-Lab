@@ -1,0 +1,31 @@
+#cloud-config
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8
+  keyboard:
+    layout: us
+  identity:
+    hostname: ep-ubuntu-client
+    username: abdulhamid
+    password: "$6$rounds=4096$epcorp2026salt$G8P.qX3wL9zW7yR5sT2vN1mK4jH6gF8dS0aP3oI5uY7tR9eW1qA3zX5cV7bN9mK"
+  ssh:
+    install-server: true
+    allow-pw: true
+  network:
+    version: 2
+    ethernets:
+      enp0s3:
+        dhcp4: true
+      enp0s8:
+        addresses:
+          - 10.10.10.20/16
+        nameservers:
+          addresses:
+            - 10.10.10.10
+  packages:
+    - rsyslog
+    - openssh-server
+    - net-tools
+  late-commands:
+    - curtin in-target --target=/target -- systemctl enable rsyslog
+    - curtin in-target --target=/target -- systemctl enable ssh
