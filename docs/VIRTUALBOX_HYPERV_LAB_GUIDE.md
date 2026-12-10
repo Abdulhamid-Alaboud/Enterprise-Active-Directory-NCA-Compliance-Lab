@@ -1,58 +1,45 @@
-# VirtualBox & Hyper-V Lab Deployment Guide
+# VirtualBox Lab Deployment Guide
 
-This guide documents how to deploy the **EP-Corp** virtualized environment on a workstation with **16 GB RAM** using the pre-staged ISOs in `D:\ISOs\` and VirtualBox (`D:\VirtualBox VMs\`).
-
----
-
-## 1. Hardware & RAM Allocation Plan (15.8 GB Host RAM)
-
-To keep the host responsive while running the lab:
-- **Phase A (AD + Client Testing — 8 GB total VM RAM):**
-  - `DC01-WS2022` (Windows Server 2022): **4096 MB RAM**, 2 vCPU, 50 GB VDI (`D:\VirtualBox VMs\`)
-  - `WIN11-CLIENT` (Windows 11 Enterprise): **4096 MB RAM**, 2 vCPU, 50 GB VDI
-- **Phase B (Linux Syslog & Audit Collector — 2 GB VM RAM):**
-  - Power off `WIN11-CLIENT` (or both Windows VMs if needed) and boot `UBUNTU-SYSLOG` (Ubuntu Server): **2048 MB RAM**, 2 vCPU, 25 GB VDI.
+This guide documents the **EP-Corp** virtualized environment deployed in **Oracle VirtualBox** (`D:\VirtualBox VMs\`) using the pre-staged ISOs in `D:\ISOs\`.
 
 ---
 
-## 2. Network Topology (VirtualBox Host-Only / Internal Network)
+## 1. Virtual Machines & Resource Allocation (15.8 GB Host RAM)
 
-Create an Internal Network named `EP-Corp-LAN` (or Host-Only `10.10.0.0/16`):
-
-| VM Name | ISO Image (`D:\ISOs\`) | Static IP | Subnet / Gateway | Role |
+| VM Name | ISO Image (`D:\ISOs\`) | RAM | Static IP (`EP-Corp-LAN`) | Shared Folder |
 |---|---|---|---|---|
-| `DC01-WS2022` | `SERVER_EVAL_x64FRE_en-us.iso` | `10.10.10.10` | `255.255.0.0` / `10.10.10.1` | Active Directory DC, DNS (`corp.local`), GPO |
-| `UBUNTU-SYSLOG` | `ubuntu-26.10-live-server-amd64.iso` | `10.10.10.20` | `255.255.0.0` / `10.10.10.1` | Central `rsyslog` collector (UDP/514) |
-| `WIN11-CLIENT` | `26300.9457...CLIENTENTERPRISEEVAL...iso` | `10.10.20.15` | `255.255.0.0` / `10.10.10.1` | Domain-joined corporate workstation (DNS -> `10.10.10.10`) |
+| `EP-DC01-WindowsServer` | `SERVER_EVAL_x64FRE_en-us.iso` | `4096 MB` | `10.10.10.10` | `ad_automation` (`scripts\ad_automation`), `lab_data` (`data`) |
+| `EP-UBUNTU-CLIENT` | `ubuntu-26.10-live-server-amd64.iso` | `2048 MB` | `10.10.10.20` | `linux_syslog` (`scripts\linux_syslog`) |
+
+Both VMs are connected to:
+- **NIC 1:** `NAT`
+- **NIC 2:** `Internal Network` (`EP-Corp-LAN`)
+- **NIC 3:** `Host-Only` (`VirtualBox Host-Only Ethernet Adapter`)
 
 ---
 
-## 3. Step-by-Step Deployment
+## 2. Step-by-Step Execution Inside VirtualBox
 
-### Step 1: Promote `DC01-WS2022` to Domain Controller (`corp.local`)
-1. Set static IP `10.10.10.10`, DNS `127.0.0.1`.
-2. Install **Active Directory Domain Services (AD DS)** and **DNS Server** via Server Manager or PowerShell:
+### Step 1: Promote `EP-DC01-WindowsServer` to Domain Controller (`corp.local`)
+1. Complete the Windows Server 2022 installation (`Desktop Experience`) and install **VirtualBox Guest Additions** (`Devices -> Insert Guest Additions CD image...`).
+2. Open **PowerShell (Run as Administrator)** and run:
    ```powershell
    Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
-   Install-ADDSForest -DomainName "corp.local" -DomainNetbiosName "CORP" -InstallDns
+   Install-ADDSForest -DomainName "corp.local" -DomainNetbiosName "CORP" -InstallDns -Force
    ```
-3. After reboot, copy `scripts/ad_automation/` and `data/hr_feed.csv` to `C:\EP-Corp-Lab\` and run:
+3. After reboot, run the AD/RBAC/GPO automation scripts from the shared folder:
    ```powershell
+   Set-Location \\VBOXSVR\ad_automation
    .\01_setup_ou_rbac_structure.ps1 -Verbose
-   .\02_user_onboarding_offboarding.ps1 -Verbose
+   .\02_user_onboarding_offboarding.ps1 -HrFeedPath \\VBOXSVR\lab_data\hr_feed.csv -Verbose
    .\03_gpo_hardening_baseline.ps1 -Verbose
    ```
 
-### Step 2: Join `WIN11-CLIENT` to `corp.local` & Verify GPOs
-1. Set IP `10.10.20.15` and Preferred DNS `10.10.10.10`.
-2. Join domain `corp.local` using Domain Admin credentials and reboot.
-3. Log in as a provisioned user (e.g., `r.alghamdi@corp.local`) and verify forced password change (`>= 12` chars).
-4. Run `gpresult /r` and verify `GPO-EP-Security-Hardening` is applied (insert a USB drive to confirm `Access Denied`).
-
-### Step 3: Configure `UBUNTU-SYSLOG`
-1. Set IP `10.10.10.20` via Netplan.
-2. Run `scripts/linux_syslog/setup_rsyslog_client.sh 10.10.10.20 514` (or enable UDP/514 reception in `/etc/rsyslog.conf`).
-
-### Step 4: Wireshark Verification
-1. Open `network_security/captures/ep_corp_traffic_audit.pcap` in **Wireshark** (or capture live on the VirtualBox `EP-Corp-LAN` interface).
-2. Apply the display filters documented in `network_security/reports/wireshark_audit_findings.md` and save screenshots to `docs/screenshots/`.
+### Step 2: Configure `EP-UBUNTU-CLIENT`
+1. Complete the Ubuntu Server installation (`OpenSSH server` selected).
+2. Install `rsyslog` and run the shared Linux script:
+   ```bash
+   sudo apt update && sudo apt install -y rsyslog
+   sudo bash /media/sf_linux_syslog/setup_rsyslog_client.sh 10.10.10.10 514
+   ```
+3. Save screenshots of Active Directory Users and Computers, GPO settings, and Ubuntu `rsyslog` status into `docs/screenshots/`.

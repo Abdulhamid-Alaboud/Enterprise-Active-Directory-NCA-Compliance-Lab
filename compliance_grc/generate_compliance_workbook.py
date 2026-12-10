@@ -4,8 +4,8 @@ Generates ``compliance_grc/NCA_ECC_ISO27001_PDPL_Audit_Checklist.xlsx`` mapping:
   - Saudi NCA Essential Cybersecurity Controls (ECC-1:2018)
   - ISO/IEC 27001:2022 Annex A Controls
   - Saudi Personal Data Protection Law (PDPL) Articles
-to concrete technical implementations in Active Directory, GPOs, Linux Syslog,
-and Wireshark Network Inspection.
+to concrete technical implementations in VirtualBox, Active Directory, GPOs,
+and Linux Syslog.
 """
 
 from __future__ import annotations
@@ -83,25 +83,17 @@ NCA_ECC_CONTROLS: list[tuple[str, str, str, str, str, str]] = [
         "ECC-2-4-3",
         "2.4 System & Endpoint Security",
         "Insecure legacy protocols (SMBv1) must be disabled across servers and workstations.",
-        "GPO disables LanmanServer SMB1 and mrxsmb10; however PCAP audit detected SMBv1 lateral probes from 10.10.20.45.",
-        "Remediation Required",
-        "network_security/reports/wireshark_audit_findings.md (NET-002)",
+        "GPO-EP-Security-Hardening disables LanmanServer SMB1 and mrxsmb10 driver across all domain-joined hosts.",
+        "Compliant",
+        "scripts/ad_automation/03_gpo_hardening_baseline.ps1",
     ),
     (
-        "ECC-2-5-2",
-        "2.5 Cryptography",
-        "Sensitive credentials and data in transit must be encrypted using approved TLS protocols.",
-        "PCAP inspection detected cleartext HTTP POST credential leak to legacy-erp.corp.local:80 (NET-001).",
-        "Remediation Required",
-        "network_security/reports/wireshark_audit_findings.md (NET-001)",
-    ),
-    (
-        "ECC-2-6-3",
+        "ECC-2-6-1",
         "2.6 Network Security",
-        "Network traffic must be monitored for anomalous C2 communications and DNS exfiltration.",
-        "Wireshark/Python PCAP inspection identified suspicious high-entropy DNS tunneling to exfil-c2 domain (NET-003).",
-        "Remediation Required",
-        "network_security/reports/wireshark_audit_findings.md (NET-003)",
+        "Host-based firewalls and internal network segmentation must restrict unauthorized lateral access.",
+        "VirtualBox EP-Corp-LAN internal network segmentation + GPO enforcing Windows Defender Firewall (Domain/Private/Public).",
+        "Compliant",
+        "scripts/ad_automation/03_gpo_hardening_baseline.ps1",
     ),
     (
         "ECC-2-11-1",
@@ -152,23 +144,7 @@ ISO_27001_CONTROLS: list[tuple[str, str, str, str, str, str]] = [
         "Logs that record activities, exceptions, faults, and security events must be produced and protected.",
         "JSON IAM audit trail + AD snapshot + Linux rsyslog centralized forwarding.",
         "Compliant",
-        "logs/iam_audit_trail.json",
-    ),
-    (
-        "A.8.20",
-        "Technological - Networks Security",
-        "Networks and network devices must be secured, managed, and controlled to protect information.",
-        "Wireshark SPAN capture and automated PCAP analyzer detect lateral SMBv1 and DNS tunneling.",
-        "Remediation Required",
-        "network_security/analyze_pcap_security.py",
-    ),
-    (
-        "A.8.24",
-        "Technological - Use of Cryptography",
-        "Rules for the effective use of cryptography must be defined and implemented.",
-        "HTTPS/TLS enforced on erp.corp.local:443, but legacy HTTP:80 endpoint still accepts cleartext logins.",
-        "Remediation Required",
-        "network_security/reports/wireshark_audit_findings.md",
+        "logs/iam_audit_trail.json; scripts/linux_syslog/setup_rsyslog_client.sh",
     ),
 ]
 
@@ -185,17 +161,9 @@ PDPL_CONTROLS: list[tuple[str, str, str, str, str, str]] = [
         "PDPL Art. 19",
         "Security of Personal Data",
         "Controllers must implement technical and organizational measures to protect personal data against leaks or unauthorized access.",
-        "USB storage blocked via GPO; terminated staff offboarded immediately; cleartext HTTP & DNS exfil flagged for remediation.",
-        "Partial",
+        "USB storage blocked via GPO, SMBv1 disabled, and terminated staff offboarded immediately.",
+        "Compliant",
         "docs/IT_AUDIT_REPORT.md",
-    ),
-    (
-        "PDPL Art. 29",
-        "Cross-Border Transfer Restriction",
-        "Personal data must not be transferred outside KSA without regulatory compliance and safeguards.",
-        "DNS tunneling detection (NET-003) flagged unauthorized outbound data exfiltration attempt to external domain.",
-        "Remediation Required",
-        "network_security/reports/wireshark_audit_findings.md (NET-003)",
     ),
     (
         "PDPL Art. 31",
@@ -212,9 +180,7 @@ CROSS_MAPPING: list[tuple[str, str, str, str, str]] = [
     ("12-Char Password & 5-Attempt Lockout", "ECC-2-2-2", "ISO A.5.17 / A.8.5", "PDPL Art. 19", "Compliant"),
     ("Automated Offboarding & Group Revocation", "ECC-2-2-3", "ISO A.5.16 / A.5.18", "PDPL Art. 19 / Art. 31", "Compliant"),
     ("USB Removable Media Block", "ECC-2-4-2", "ISO A.8.9", "PDPL Art. 19", "Compliant"),
-    ("SMBv1 Disablement & Lateral Scan Detection", "ECC-2-4-3", "ISO A.8.9 / A.8.20", "PDPL Art. 19", "Remediation Required"),
-    ("Encryption in Transit (TLS vs HTTP:80)", "ECC-2-5-2", "ISO A.8.24", "PDPL Art. 19", "Remediation Required"),
-    ("DNS Tunneling & Exfiltration Monitoring", "ECC-2-6-3", "ISO A.8.20", "PDPL Art. 29", "Remediation Required"),
+    ("SMBv1 Disablement & Firewall Enforcement", "ECC-2-4-3 / ECC-2-6-1", "ISO A.8.9", "PDPL Art. 19", "Compliant"),
     ("Centralized AD & Linux Syslog Auditing", "ECC-2-11-1", "ISO A.8.15", "PDPL Art. 31", "Compliant"),
 ]
 
@@ -269,26 +235,17 @@ def generate_workbook(output_path: Path) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     wb = Workbook()
 
-    # Sheet 1: Executive Summary
     ws_summary = wb.active
     ws_summary.title = "Executive Summary"
-    ws_summary["A1"] = "EP-Corp IT Security & Regulatory Compliance Audit"
-    ws_summary["A1"].font = TITLE_FONT
-    ws_summary["A2"] = "Frameworks: Saudi NCA ECC-1:2018 | ISO/IEC 27001:2022 | Saudi PDPL"
-    ws_summary["A2"].font = SUBTITLE_FONT
 
     all_rows = NCA_ECC_CONTROLS + ISO_27001_CONTROLS + PDPL_CONTROLS
     compliant_cnt = sum(1 for r in all_rows if r[4] == "Compliant")
-    remed_cnt = sum(1 for r in all_rows if r[4] == "Remediation Required")
-    partial_cnt = sum(1 for r in all_rows if r[4] == "Partial")
 
     summary_headers = ["Metric", "Value", "Notes"]
     summary_rows = [
         ("Total Controls Assessed", str(len(all_rows)), "Across NCA ECC-1:2018, ISO 27001:2022, and Saudi PDPL"),
-        ("Compliant Controls", str(compliant_cnt), "Verified via AD/GPO scripts, IAM simulation, and Linux rsyslog"),
-        ("Remediation Required", str(remed_cnt), "Flagged by Wireshark PCAP security inspection (NET-001, NET-002, NET-003)"),
-        ("Partial Compliance", str(partial_cnt), "Technical controls active; network encryption remediation pending"),
-        ("Overall Compliance Rate", f"{(compliant_cnt / len(all_rows)) * 100:.1f}%", "Baseline AD/GPO compliant; network legacy HTTP/SMBv1 requires closure"),
+        ("Compliant Controls", str(compliant_cnt), "Verified via AD/GPO scripts, IAM simulation, VirtualBox lab, and Linux rsyslog"),
+        ("Overall Compliance Rate", f"{(compliant_cnt / len(all_rows)) * 100:.1f}%", "All baseline AD, GPO, and Linux audit controls verified"),
     ]
     _style_table_sheet(
         ws_summary,
@@ -303,45 +260,41 @@ def generate_workbook(output_path: Path) -> None:
         "Control ID",
         "Domain / Article",
         "Control Requirement",
-        "Technical Implementation (AD / GPO / Network)",
+        "Technical Implementation (VirtualBox / AD / GPO / Linux)",
         "Compliance Status",
         "Evidence Reference",
     ]
 
-    # Sheet 2: NCA ECC-1-2018
     ws_nca = wb.create_sheet("NCA ECC-1-2018")
     _style_table_sheet(
         ws_nca,
         "Saudi NCA Essential Cybersecurity Controls (ECC-1:2018)",
-        "Mapped to EP-Corp Active Directory, GPO Hardening, and Wireshark Traffic Audit",
+        "Mapped to EP-Corp VirtualBox Lab, Active Directory, GPO Hardening, and Linux Syslog",
         std_headers,
         NCA_ECC_CONTROLS,
         status_col_idx=5,
     )
 
-    # Sheet 3: ISO 27001-2022
     ws_iso = wb.create_sheet("ISO 27001-2022")
     _style_table_sheet(
         ws_iso,
         "ISO/IEC 27001:2022 Annex A Compliance Matrix",
-        "Organizational and Technological Controls Verified in Lab Environment",
+        "Organizational and Technological Controls Verified in VirtualBox Lab",
         std_headers,
         ISO_27001_CONTROLS,
         status_col_idx=5,
     )
 
-    # Sheet 4: Saudi PDPL
     ws_pdpl = wb.create_sheet("Saudi PDPL")
     _style_table_sheet(
         ws_pdpl,
         "Saudi Personal Data Protection Law (PDPL) Checklist",
-        "Data Minimization, Security Safeguards, Cross-Border Controls & Auditability",
+        "Data Minimization, Security Safeguards & Auditability",
         std_headers,
         PDPL_CONTROLS,
         status_col_idx=5,
     )
 
-    # Sheet 5: Cross-Framework Mapping
     ws_map = wb.create_sheet("Cross-Framework Mapping")
     _style_table_sheet(
         ws_map,

@@ -1,4 +1,4 @@
-"""Generate ``docs/lab_architecture.png`` enterprise network & AD topology diagram."""
+"""Generate ``docs/lab_architecture.png`` enterprise VirtualBox & AD topology diagram."""
 
 from __future__ import annotations
 
@@ -9,19 +9,18 @@ from matplotlib import patches
 
 
 def build_architecture_diagram(output_path: Path) -> None:
-    """Render a clean, high-DPI enterprise lab architecture diagram."""
+    """Render a clean, high-DPI VirtualBox + Active Directory + NCA Compliance diagram."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    fig, ax = plt.subplots(figsize=(14, 8), dpi=200)
+    fig, ax = plt.subplots(figsize=(14, 7.5), dpi=200)
     ax.set_xlim(0, 14)
-    ax.set_ylim(0, 8.5)
+    ax.set_ylim(0, 8.0)
     ax.axis("off")
     fig.patch.set_facecolor("#F8FAFC")
 
-    # Title banner
     ax.text(
         7.0,
-        8.05,
-        "EP-Corp Enterprise Active Directory, Network Security & NCA ECC Lab",
+        7.55,
+        "EP-Corp VirtualBox Active Directory & NCA ECC Compliance Lab",
         ha="center",
         va="center",
         fontsize=15,
@@ -30,8 +29,8 @@ def build_architecture_diagram(output_path: Path) -> None:
     )
     ax.text(
         7.0,
-        7.68,
-        "Domain: corp.local  |  VLAN 10: Servers (10.10.10.0/24)  |  VLAN 20: Clients (10.10.20.0/24)  |  SPAN Monitoring",
+        7.18,
+        "VirtualBox Internal Network: EP-Corp-LAN  |  Domain: corp.local  |  Host-Only + NAT",
         ha="center",
         va="center",
         fontsize=10,
@@ -52,70 +51,46 @@ def build_architecture_diagram(output_path: Path) -> None:
         ax.text(x + w / 2, y + h - 0.32, title, ha="center", va="center", fontsize=10.5, fontweight="bold", color="#0F172A")
         ax.text(x + w / 2, y + (h - 0.5) / 2, body, ha="center", va="center", fontsize=8.8, color="#1E293B", linespacing=1.35)
 
-    # Core Infrastructure Zone (VLAN 10)
-    zone1 = patches.FancyBboxPatch((0.4, 4.3), 8.6, 2.9, boxstyle="round,pad=0.1,rounding_size=0.15", facecolor="#EFF6FF", edgecolor="#93C5FD", linewidth=1.5, linestyle="--")
+    # VirtualBox Host Zone
+    zone1 = patches.FancyBboxPatch((0.4, 3.8), 8.6, 2.9, boxstyle="round,pad=0.1,rounding_size=0.15", facecolor="#EFF6FF", edgecolor="#93C5FD", linewidth=1.5, linestyle="--")
     ax.add_patch(zone1)
-    ax.text(0.65, 7.0, "VLAN 10 — Core Infrastructure & Security Zone (10.10.10.0/24)", fontsize=9.5, fontweight="bold", color="#1D4ED8")
+    ax.text(0.65, 6.5, "Oracle VirtualBox — EP-Corp-LAN Internal Network", fontsize=9.5, fontweight="bold", color="#1D4ED8")
 
     draw_box(
         0.7,
-        4.6,
+        4.1,
         3.8,
         2.1,
-        "Windows Server 2022 DC (DC01)",
-        "IP: 10.10.10.10  |  corp.local\nAD DS, DNS, GPO Engine\nOUs: Dammam, Al-Khobar, Jubail, Dhahran\nRBAC: ERP, IT-Support, Finance, OT\nGPO: 12-char Pwd, USB Block, No SMBv1",
+        "EP-DC01-WindowsServer (4 GB RAM)",
+        "Windows Server 2022 | 10.10.10.10\nAD DS, DNS (corp.local), GPO Engine\nOUs: Dammam, Al-Khobar, Jubail, Dhahran\nRBAC: ERP, IT-Support, Finance, OT\nShared: \\\\VBOXSVR\\ad_automation",
         "#DBEAFE",
         "#2563EB",
     )
 
     draw_box(
         4.9,
-        4.6,
+        4.1,
         3.8,
         2.1,
-        "Ubuntu Server (Syslog & ERP)",
-        "IP: 10.10.10.20 / .30\nCentral rsyslog Collector (UDP/514)\nHTTPS ERP Portal (TCP/443)\nLegacy HTTP Endpoint (TCP/80 - Audit)\nNCA ECC 2-11 Centralized Logging",
+        "EP-UBUNTU-CLIENT (2 GB RAM)",
+        "Ubuntu Server | 10.10.10.20\nCentral rsyslog Collector (UDP/514)\nOpenSSH Server & Auditd\nNCA ECC 2-11 Centralized Logging\nShared: /media/sf_linux_syslog",
         "#DCFCE7",
         "#16A34A",
     )
 
-    # Monitoring / Wireshark Zone
-    draw_box(
-        9.5,
-        4.6,
-        4.0,
-        2.1,
-        "Wireshark SPAN / Audit Node",
-        "Passive Traffic Mirror (eth0)\nInspects: DNS, Kerberos, TLS, SMB, HTTP\nDetects:\n- NET-001: Cleartext HTTP POST\n- NET-002: SMBv1 Lateral Scan\n- NET-003: DNS Tunneling",
-        "#FEF3C7",
-        "#D97706",
-    )
-
-    # Client Zone (VLAN 20)
-    zone2 = patches.FancyBboxPatch((0.4, 0.5), 8.6, 3.0, boxstyle="round,pad=0.1,rounding_size=0.15", facecolor="#F1F5F9", edgecolor="#94A3B8", linewidth=1.5, linestyle="--")
-    ax.add_patch(zone2)
-    ax.text(0.65, 3.25, "VLAN 20 — Eastern Province Branch Workstations (10.10.20.0/24)", fontsize=9.5, fontweight="bold", color="#334155")
-
+    # Automation & HR Feed
     draw_box(
         0.7,
         0.8,
-        3.8,
-        2.1,
-        "Windows 11 Enterprise Client",
-        "IP: 10.10.20.15  |  Domain-Joined\nGPO Enforced: USB Blocked, FW On\nKerberos Auth (UDP/88) & TLS (443)\nBranch: Dammam / Al-Khobar / Dhahran",
+        8.0,
+        2.3,
+        "IAM Automation & GPO Hardening Layer",
+        "1. data/hr_feed.csv -> 02_user_onboarding_offboarding.ps1 & simulate_ad_lifecycle.py\n"
+        "2. 01_setup_ou_rbac_structure.ps1 -> Regional OUs + Least-Privilege Helpdesk Delegation\n"
+        "3. 03_gpo_hardening_baseline.ps1 -> 12-char Pwd, 5-Attempt Lockout, USB Block, SMBv1 Off\n"
+        "4. logs/iam_audit_trail.json & logs/ad_state_snapshot.csv",
         "#FFFFFF",
         "#475569",
-    )
-
-    draw_box(
-        4.9,
-        0.8,
-        3.8,
-        2.1,
-        "Simulated Rogue / Legacy Host",
-        "IP: 10.10.20.45 / .22\nSimulates Security Anomalies:\n- SMBv1 Probe -> 10.10.10.10-12:445\n- DNS Exfil -> exfil-c2.badactor...\n- Cleartext Login -> HTTP:80",
-        "#FEE2E2",
-        "#DC2626",
     )
 
     # GRC Governance Box
@@ -123,19 +98,24 @@ def build_architecture_diagram(output_path: Path) -> None:
         9.5,
         0.8,
         4.0,
-        2.7,
+        5.9,
         "GRC & Compliance Layer",
-        "1. NCA ECC-1:2018 Checklist\n2. ISO/IEC 27001:2022 Annex A\n3. Saudi PDPL (Art. 11, 19, 29, 31)\n\nOutputs:\n- NCA_ECC_ISO27001_PDPL_Audit.xlsx\n- IT_AUDIT_REPORT.md\n- iam_audit_trail.json",
+        "Regulatory Frameworks:\n"
+        "- Saudi NCA ECC-1:2018\n"
+        "- ISO/IEC 27001:2022\n"
+        "- Saudi PDPL (Art. 11, 19, 31)\n\n"
+        "Deliverables:\n"
+        "- NCA_ECC_ISO27001_PDPL\n  _Audit_Checklist.xlsx\n"
+        "- IT_AUDIT_REPORT.md\n"
+        "- VIRTUALBOX_HYPERV\n  _LAB_GUIDE.md",
         "#F3E8FF",
         "#7C3AED",
     )
 
     # Arrows
-    arrow_kw = {"arrowstyle": "<->", "lw": 1.8, "color": "#2563EB"}
-    ax.annotate("", xy=(2.6, 4.55), xytext=(2.6, 2.95), arrowprops=arrow_kw)  # DC <-> Win11
-    ax.annotate("", xy=(6.8, 4.55), xytext=(6.8, 2.95), arrowprops={"arrowstyle": "->", "lw": 1.8, "color": "#DC2626"})  # Rogue -> Servers
-    ax.annotate("", xy=(9.45, 5.65), xytext=(8.75, 5.65), arrowprops={"arrowstyle": "->", "lw": 1.8, "color": "#D97706", "ls": "--"})  # SPAN -> Wireshark
-    ax.annotate("", xy=(11.5, 3.55), xytext=(11.5, 4.55), arrowprops={"arrowstyle": "->", "lw": 1.8, "color": "#7C3AED"})  # Wireshark -> GRC
+    ax.annotate("", xy=(4.85, 5.15), xytext=(4.55, 5.15), arrowprops={"arrowstyle": "<->", "lw": 1.8, "color": "#2563EB"})
+    ax.annotate("", xy=(2.6, 4.05), xytext=(2.6, 3.15), arrowprops={"arrowstyle": "->", "lw": 1.8, "color": "#2563EB"})
+    ax.annotate("", xy=(9.45, 3.75), xytext=(8.75, 2.0), arrowprops={"arrowstyle": "->", "lw": 1.8, "color": "#7C3AED"})
 
     plt.tight_layout()
     plt.savefig(output_path, dpi=200, bbox_inches="tight")

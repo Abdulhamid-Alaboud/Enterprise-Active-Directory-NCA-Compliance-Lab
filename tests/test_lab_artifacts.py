@@ -4,12 +4,10 @@ from __future__ import annotations
 
 import csv
 import json
-import struct
 from pathlib import Path
 
 import openpyxl
 
-from network_security.analyze_pcap_security import detect_anomalies, parse_pcap
 from scripts.ad_automation.simulate_ad_lifecycle import (
     DISABLED_OU,
     load_hr_feed,
@@ -58,28 +56,13 @@ def test_ad_lifecycle_simulation_and_audit_artifacts() -> None:
         assert DISABLED_OU in row["distinguished_name"]
 
 
-def test_pcap_validity_and_anomaly_detection() -> None:
-    """Verify PCAP global header, packet count, and detection of all 3 security violations."""
-    pcap_path = REPO_ROOT / "network_security" / "captures" / "ep_corp_traffic_audit.pcap"
-    assert pcap_path.exists()
-
-    raw = pcap_path.read_bytes()
-    magic = struct.unpack("<I", raw[:4])[0]
-    assert magic == 0xA1B2C3D4
-
-    packets = parse_pcap(pcap_path)
-    assert len(packets) == 21
-
-    findings = detect_anomalies(packets)
-    finding_ids = {f.finding_id for f in findings}
-    assert finding_ids == {"NET-001", "NET-002", "NET-003"}
-
-    report_path = REPO_ROOT / "network_security" / "reports" / "wireshark_audit_findings.md"
-    assert report_path.exists()
-    report_text = report_path.read_text(encoding="utf-8")
-    assert 'http.request.method == "POST"' in report_text
-    assert "smb" in report_text
-    assert "dns.qry.name" in report_text
+def test_vm_provisioning_configs_exist() -> None:
+    """Verify VirtualBox Autounattend.xml, Cloud-Init, and bootstrap scripts exist."""
+    vm_dir = REPO_ROOT / "scripts" / "vm_provisioning"
+    assert (vm_dir / "Autounattend.xml").exists()
+    assert (vm_dir / "user-data").exists()
+    assert (vm_dir / "meta-data").exists()
+    assert (vm_dir / "run_lab_setup.ps1").exists()
 
 
 def test_compliance_excel_workbook_integrity() -> None:
